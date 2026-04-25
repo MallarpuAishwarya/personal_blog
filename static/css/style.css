@@ -1,0 +1,88 @@
+/* Body */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #e6f7ff);
+    margin: 0;
+    background-image: url(cute-abstract-modern-background-free-vector.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* Form Container (WIDER) */
+.form-container {
+    max-width: 700px;   /* ⭐ Increased width */
+    width: 90%;
+    margin: 60px auto;
+    background: rgb(245, 106, 157);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Title */
+.title {
+    text-align: center;
+    color: #360453;
+    margin-bottom: 30px;
+    font-size: 32px;
+    white-space: nowrap;
+}
+
+/* Form Layout */
+.cute-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* ⭐ 2 column layout */
+    gap: 20px;
+}
+
+/* Full width fields */
+.cute-form .full-width {
+    grid-column: span 2;
+}
+
+/* Labels */
+.cute-form label {
+    display: block;
+    margin-bottom: 5px;
+    color: #5c08a1;
+    font-weight: bold;
+}
+
+/* Inputs */
+.cute-form input,
+.cute-form textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: #fff0f5;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+.form-buttons {
+    text-align: center;
+    grid-column: span 2; /* full width */
+}
+
+.btn-primary {
+    width: 60%;
+    background: #ff69b4;
+    color: white;
+    padding: 14px;
+    border-radius: 15px;
+    border: none;
+    font-size: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    display: inline-block;
+    margin-top: 15px;
+    color: #360453;
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Latest Posts</h1>
+        {% for post in posts %}
+        <article class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4">
+                    <a href="{{ url_for('post', slug=post.slug) }}" class="text-decoration-none">{{ post.title }}</a>
+                </h2>
+                <p class="card-text text-muted small">
+                    <i class="fas fa-calendar"></i> {{ post.created_at.strftime('%B %d, %Y') }}
+                    {% if post.published %}
+                        <span class="badge bg-success ms-2">Published</span>
+                    {% else %}
+                        <span class="badge bg-warning ms-2">Draft</span>
+                    {% endif %}
+                </p>
+                <p class="card-text">{{ post.content[:200] }}...</p>
+                <a href="{{ url_for('post', slug=post.slug) }}" class="btn btn-primary btn-sm">Read More</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">About</h5>
+                <p class="card-text">Welcome to my personal blog! Share your thoughts and ideas with the world.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

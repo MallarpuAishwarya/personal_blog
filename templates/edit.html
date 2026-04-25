@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ post.title }} - {{ super() }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Edit Post</h1>
+        <form method="POST">
+            <div class="mb-4">
+                <label class="form-label fw-bold">Title</label>
+                <input type="text" name="title" value="{{ post.title }}" class="form-control" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold">Content</label>
+                <textarea name="content" rows="15" class="form-control" required>{{ post.content }}</textarea>
+            </div>
+            <div class="mb-4 form-check">
+                <input type="checkbox" name="published" class="form-check-input" id="published" 
+                       {% if post.published %}checked{% endif %}>
+                <label class="form-check-label" for="published">
+                    Publish this post (make it public)
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Update Post</button>
+            <a href="{{ url_for('post', slug=post.slug) }}" class="btn btn-secondary btn-lg ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
